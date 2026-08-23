@@ -325,15 +325,17 @@ document.addEventListener("DOMContentLoaded", () => {
     updatePills();
     requestWakeLock();
 
-    timerInterval = setInterval(tick, 10);
+    timerInterval = requestAnimationFrame(tick);
   }
 
   function tick() {
+    if (!isRunning) return;
     const now = Date.now();
 
     if (mode === "stopwatch") {
       elapsedTime = now - startTime;
       updateDisplay(elapsedTime);
+      timerInterval = requestAnimationFrame(tick);
       return;
     }
 
@@ -355,12 +357,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     updateDisplay(elapsedTime);
+    timerInterval = requestAnimationFrame(tick);
   }
 
   function pauseTimer(silent = false) {
     isRunning = false;
     isPaused = true;
-    if (timerInterval) clearInterval(timerInterval);
+    if (timerInterval) cancelAnimationFrame(timerInterval);
     timerInterval = null;
 
     if (btnStart) btnStart.classList.remove("hidden");
@@ -444,14 +447,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateSettingsShift() {
     const root = document.documentElement;
     if (!configPanel || !configPanel.classList.contains("open") || !controlWrapper) {
-      root.style.setProperty("--settings-shift", "0px");
+      root.style.setProperty("--timer-settings-shift", "0px");
       return;
     }
     const panelRect = configPanel.getBoundingClientRect();
     const ctrlRect = controlWrapper.getBoundingClientRect();
     const overlap = ctrlRect.bottom - panelRect.top;
     const shift = overlap > 0 ? overlap + 14 : 0;
-    root.style.setProperty("--settings-shift", `${Math.min(shift, Math.round(window.innerHeight * 0.6))}px`);
+    root.style.setProperty("--timer-settings-shift", `${Math.min(shift, Math.round(window.innerHeight * 0.6))}px`);
   }
 
   // ====== THEME & FONTS ======

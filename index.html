@@ -22,28 +22,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@400;700&family=Sora:wght@400;700&family=Poppins:wght@400;700&family=Rubik:wght@400;700&family=Share+Tech+Mono&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Main Design System Stylesheet -->
+  <link rel="stylesheet" href="./vendor/pdui/pdui.css">
   <link rel="stylesheet" href="./css/style.css">
 </head>
 
-<body id="body-bg">
+<body id="body-bg" data-pdui-profile="tool">
+  <a class="pd-skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
   <!-- Header / Topbar -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="https://phongdang.io.vn" class="brand-link">
-        <div class="brand-icon">
+  <header class="header pd-header">
+    <div class="container header-inner pd-container pd-header__inner">
+      <a href="https://phongdang.io.vn" class="brand-link pd-brand">
+        <div class="brand-icon pd-brand__icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
         </div>
         <div>
-          <span class="brand-title" data-i18n="brandTitle">Online Timer Pro</span>
-          <span class="brand-sub" data-i18n="brandSub">Đếm ngược & Bấm giờ trực tuyến</span>
+          <span class="brand-title pd-brand__title" data-i18n="brandTitle">Online Timer Pro</span>
+          <span class="brand-sub pd-brand__subtitle" data-i18n="brandSub">Đếm ngược & Bấm giờ trực tuyến</span>
         </div>
       </a>
 
-      <div class="header-actions">
+      <div class="header-actions pd-header__actions">
         <button id="lang-toggle" class="btn-theme" title="Chuyển sang Tiếng Anh (EN)" data-i18n-title="langBtnTitle">
           <span id="lang-icon">🌐</span>
           <span id="lang-label">VI</span>
@@ -57,7 +59,8 @@
   </header>
 
   <!-- Main Content -->
-  <main class="main-wrapper">
+  <main id="main-content" class="main-wrapper pd-main">
+    <h1 class="pd-sr-only">Online Timer Pro</h1>
     <div class="container timer-layout">
 
       <!-- HERO / Mode Switch -->
@@ -323,14 +326,14 @@
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
+  <footer class="footer pd-footer">
+    <div class="container footer-inner pd-container pd-footer__inner">
       <div class="footer-copy">
-        © 2026 <strong>Online Timer Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" class="footer-domain">Phong Đặng</a>
+        © 2026 <strong>Online Timer Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-domain">Phong Đặng</a>
       </div>
-      <div class="footer-links">
-        <a href="https://phongdang.io.vn" target="_blank" class="footer-link" data-i18n="footerHome">🌐 phongdang.io.vn</a>
-        <a href="https://github.com/dqphong0302" target="_blank" class="footer-link" data-i18n="footerGitHub">💻 GitHub</a>
+      <div class="footer-links pd-footer__links">
+        <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerHome">🌐 phongdang.io.vn</a>
+        <a href="https://github.com/dqphong0302" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerGitHub">💻 GitHub</a>
       </div>
     </div>
   </footer>
