@@ -458,10 +458,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ====== THEME & FONTS ======
+  function persistTheme() {
+    // Khóa theme dùng chung PDUI (pd_theme) để đồng bộ giữa các công cụ cùng origin
+    // và để script chống nhấp nháy trong <head> đọc được.
+    try { localStorage.setItem("pd_theme", isDark() ? "dark" : "light"); } catch (e) {}
+  }
+
   function toggleTheme() {
     document.documentElement.classList.toggle("dark");
     syncThemeUI();
     setBackgroundPreset(currentBgKey);
+    persistTheme();
     saveSettings();
   }
 
@@ -471,8 +478,31 @@ document.addEventListener("DOMContentLoaded", () => {
     if (themeLabel) themeLabel.textContent = dark ? i18n.t("themeLight") : i18n.t("themeDark");
   }
 
+  // Font trang trí chỉ được nạp từ Google Fonts khi người dùng chọn,
+  // giúp giảm tải mạng khi mở trang lần đầu.
+  const loadedFonts = new Set();
+  function ensureFontLoaded(fontValue) {
+    const match = /^'?([^',]+)'?/.exec(fontValue || "");
+    if (!match) return;
+    const family = match[1].trim();
+    // Inter và JetBrains Mono đã nạp sẵn trong <head>.
+    if (!family || family === "Inter" || family === "JetBrains Mono") return;
+    if (loadedFonts.has(family)) return;
+    loadedFonts.add(family);
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    // Không chỉ định trục wght để tương thích cả font chỉ có một weight
+    // (vd: Share Tech Mono) lẫn font nhiều weight.
+    link.href =
+      "https://fonts.googleapis.com/css2?family=" +
+      encodeURIComponent(family).replace(/%20/g, "+") +
+      "&display=swap";
+    document.head.appendChild(link);
+  }
+
   function changeFont() {
     if (fontSelect && fontSelect.value) {
+      ensureFontLoaded(fontSelect.value);
       document.body.style.fontFamily = fontSelect.value;
       if (mainTimeEl) mainTimeEl.style.fontFamily = fontSelect.value;
     }
@@ -688,8 +718,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const saved = loadSettings();
 
     if (saved) {
-      if (saved.theme === "light") document.documentElement.classList.remove("dark");
-      else document.documentElement.classList.add("dark");
+      // Theme đã được script chống nhấp nháy trong <head> áp dụng từ pd_theme.
+      // Chỉ dùng theme trong settings cũ nếu chưa có pd_theme (tương thích ngược).
+      let hasPdTheme = false;
+      try { hasPdTheme = !!localStorage.getItem("pd_theme"); } catch (e) {}
+      if (!hasPdTheme && saved.theme) {
+        document.documentElement.classList.toggle("dark", saved.theme !== "light");
+      }
+      persistTheme();
 
       if (saved.lang) i18n.setLanguage(saved.lang);
 

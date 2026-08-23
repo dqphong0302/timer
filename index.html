@@ -16,10 +16,23 @@
   <title>Online Timer Pro - Đồng Hồ Đếm Ngược & Bấm Giờ | phongdang.io.vn</title>
   <meta name="description" content="Đồng hồ đếm ngược và bấm giờ trực tuyến chuyên nghiệp cho giảng viên và lớp học, hỗ trợ toàn màn hình, phím tắt, âm thanh chuông báo và đa ngôn ngữ." />
 
-  <!-- Google Fonts CDN -->
+  <!-- Ngăn nhấp nháy theme: áp dụng theme đã lưu trước khi paint -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pd_theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.toggle('dark', t === 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts CDN — chỉ tải font mặc định; font trang trí nạp khi người dùng chọn -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@400;700&family=Sora:wght@400;700&family=Poppins:wght@400;700&family=Rubik:wght@400;700&family=Share+Tech+Mono&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Main Design System Stylesheet -->
   <link rel="stylesheet" href="./vendor/pdui/pdui.css">
