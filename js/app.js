@@ -458,25 +458,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ====== THEME & FONTS ======
-  function persistTheme() {
-    // Khóa theme dùng chung PDUI (pd_theme) để đồng bộ giữa các công cụ cùng origin
-    // và để script chống nhấp nháy trong <head> đọc được.
-    try { localStorage.setItem("pd_theme", isDark() ? "dark" : "light"); } catch (e) {}
-  }
-
-  function toggleTheme() {
-    document.documentElement.classList.toggle("dark");
-    syncThemeUI();
-    setBackgroundPreset(currentBgKey);
-    persistTheme();
-    saveSettings();
-  }
+  // PDUI.Theme (vendored pdui.js) handles localStorage(pd_theme), html class,
+  // icon/label via data-pd-theme-icon/label, and fires pdui:themechange.
+  // We only subscribe for timer-specific hooks.
 
   function syncThemeUI() {
+    // data-pd-theme-icon/label auto-update; i18n labels need manual sync.
     const dark = isDark();
     if (themeIcon) themeIcon.textContent = dark ? "☀️" : "🌙";
     if (themeLabel) themeLabel.textContent = dark ? i18n.t("themeLight") : i18n.t("themeDark");
   }
+
+  function onThemeChange() {
+    syncThemeUI();
+    setBackgroundPreset(currentBgKey);
+    saveSettings();
+  }
+
+  document.addEventListener("pdui:themechange", onThemeChange);
 
   // Font trang trí chỉ được nạp từ Google Fonts khi người dùng chọn,
   // giúp giảm tải mạng khi mở trang lần đầu.
@@ -570,7 +569,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ====== EVENT LISTENERS ======
-  if (themeToggle) themeToggle.addEventListener("click", toggleTheme);
+  // PDUI.Theme auto-binds click via data-pd-theme-toggle in <header>.
+  // Keyboard shortcut 't' toggles via PDUI.Theme.
   if (langToggle) {
     langToggle.addEventListener("click", () => {
       i18n.toggleLanguage();
@@ -691,7 +691,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (k === "c") {
       toggleConfig();
     } else if (k === "t") {
-      toggleTheme();
+      window.PDUI.Theme.toggle();
     } else if (k === "l") {
       if (langToggle) langToggle.click();
     } else if (k === "m") {
@@ -718,14 +718,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const saved = loadSettings();
 
     if (saved) {
-      // Theme đã được script chống nhấp nháy trong <head> áp dụng từ pd_theme.
-      // Chỉ dùng theme trong settings cũ nếu chưa có pd_theme (tương thích ngược).
+      // Theme đã được PDUI.Theme.init() (via pdui.js) xử lý trước khi app init chạy.
+      // Chỉ migr từ settings blob cũ nếu chưa có pd_theme (backward compat).
       let hasPdTheme = false;
       try { hasPdTheme = !!localStorage.getItem("pd_theme"); } catch (e) {}
       if (!hasPdTheme && saved.theme) {
-        document.documentElement.classList.toggle("dark", saved.theme !== "light");
+        window.PDUI.Theme.set(saved.theme);
       }
-      persistTheme();
+      saveSettings(); // ensure pd_theme mirrors timer settings on first load
 
       if (saved.lang) i18n.setLanguage(saved.lang);
 
