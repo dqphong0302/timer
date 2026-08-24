@@ -87,19 +87,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const BG_DARK = {
     midnight: `radial-gradient(circle at 20% 10%, rgba(59,130,246,.22), transparent 45%),
                radial-gradient(circle at 80% 90%, rgba(236,72,153,.16), transparent 45%),
-               linear-gradient(135deg, #020617, #0b1220 55%, #020617)`,
+               linear-gradient(135deg, #0e1729, #152238 55%, #0e1729)`,
     aurora:   `radial-gradient(circle at 15% 15%, rgba(16,185,129,.25), transparent 40%),
                radial-gradient(circle at 85% 85%, rgba(124,58,237,.22), transparent 40%),
-               linear-gradient(135deg,#020617,#0f766e 45%,#7c3aed)`,
+               linear-gradient(135deg,#0e1729,#0f766e 45%,#7c3aed)`,
     sunset:   `radial-gradient(circle at 25% 20%, rgba(245,158,11,.20), transparent 42%),
                radial-gradient(circle at 75% 80%, rgba(244,63,94,.18), transparent 42%),
-               linear-gradient(135deg,#0b1220,#b45309 45%,#be123c)`,
+               linear-gradient(135deg,#152238,#b45309 45%,#be123c)`,
     ocean:    `radial-gradient(circle at 20% 80%, rgba(34,197,94,.18), transparent 40%),
                radial-gradient(circle at 80% 20%, rgba(14,165,233,.22), transparent 40%),
-               linear-gradient(135deg,#020617,#0ea5e9 45%,#22c55e)`,
+               linear-gradient(135deg,#0e1729,#0ea5e9 45%,#22c55e)`,
     neon:     `radial-gradient(circle at 25% 25%, rgba(34,211,238,.18), transparent 45%),
                radial-gradient(circle at 80% 80%, rgba(251,113,133,.16), transparent 45%),
-               linear-gradient(135deg,#020617,#22d3ee 40%,#fb7185)`
+               linear-gradient(135deg,#0e1729,#22d3ee 40%,#fb7185)`
   };
 
   const BG_LIGHT = {
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const bg = bgMap[currentBgKey] || bgMap.midnight;
     if (bodyEl) {
       bodyEl.style.backgroundImage = bg;
-      bodyEl.style.backgroundColor = isDark() ? "#020617" : "#f8fafc";
+      bodyEl.style.backgroundColor = isDark() ? "#0e1729" : "#f8fafc";
     }
     bgSwatches.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.bg === currentBgKey);
