@@ -75,7 +75,7 @@ Giao diện Glassmorphism cao cấp, Synthetic Web Audio API đa âm sắc, ch�
 * **Web Audio API** — Bộ dao động sóng âm Oscillator & Gain Node thời gian thực.
 * **Screen Wake Lock API** — `navigator.wakeLock`.
 * **Fullscreen API** — `document.documentElement.requestFullscreen()`.
-* **LocalStorage** — Tự động lưu cấu hình và trạng thái người dùng.
+* **`localStorage`** — Tự động lưu cấu hình và trạng thái người dùng.
 
 ---
 
