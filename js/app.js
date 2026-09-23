@@ -85,9 +85,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ====== BACKGROUND GRADIENTS ======
   const BG_DARK = {
-    midnight: `radial-gradient(circle at 20% 10%, rgba(59,130,246,.22), transparent 45%),
-               radial-gradient(circle at 80% 90%, rgba(236,72,153,.16), transparent 45%),
-               linear-gradient(135deg, #1a2a45, #22355a 55%, #1a2a45)`,
+    // PDUI v2: nền mặc định phẳng theo thương hiệu; các nền còn lại là tùy chọn trình chiếu.
+    midnight: `#151d2b`,
     aurora:   `radial-gradient(circle at 15% 15%, rgba(16,185,129,.25), transparent 40%),
                radial-gradient(circle at 85% 85%, rgba(124,58,237,.22), transparent 40%),
                linear-gradient(135deg,#1a2a45,#0f766e 45%,#7c3aed)`,
@@ -103,9 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const BG_LIGHT = {
-    midnight: `radial-gradient(circle at 15% 15%, rgba(59,130,246,.18), transparent 45%),
-               radial-gradient(circle at 85% 85%, rgba(236,72,153,.14), transparent 45%),
-               linear-gradient(135deg,#f8fafc,#e2e8f0 55%,#f8fafc)`,
+    midnight: `#faf8f5`,
     aurora:   `radial-gradient(circle at 20% 20%, rgba(16,185,129,.18), transparent 45%),
                radial-gradient(circle at 80% 80%, rgba(124,58,237,.16), transparent 45%),
                linear-gradient(135deg,#f8fafc,#dbeafe 45%,#ede9fe)`,
@@ -465,7 +462,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function syncThemeUI() {
     // data-pd-theme-icon/label auto-update; i18n labels need manual sync.
     const dark = isDark();
-    if (themeIcon) themeIcon.textContent = dark ? "☀️" : "🌙";
     if (themeLabel) themeLabel.textContent = dark ? i18n.t("themeLight") : i18n.t("themeDark");
   }
 

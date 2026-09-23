@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NGG3TMNVXV"></script>
@@ -22,7 +22,7 @@
       try {
         var t = localStorage.getItem('pd_theme');
         if (t !== 'light' && t !== 'dark') {
-          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          t = 'light';
         }
         document.documentElement.classList.toggle('dark', t === 'dark');
       } catch (e) {}
@@ -32,7 +32,7 @@
   <!-- Google Fonts CDN — chỉ tải font mặc định; font trang trí nạp khi người dùng chọn -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Main Design System Stylesheet -->
   <link rel="stylesheet" href="./vendor/pdui/pdui.css">
@@ -60,12 +60,11 @@
 
       <div class="header-actions pd-header__actions">
         <button id="lang-toggle" class="btn-theme" title="Chuyển sang Tiếng Anh (EN)" data-i18n-title="langBtnTitle">
-          <span id="lang-icon">🌐</span>
+          <span id="lang-icon"><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span>
           <span id="lang-label">VI</span>
         </button>
         <button id="theme-toggle" class="btn-theme" title="Chuyển chế độ Sáng / Tối" data-i18n-title="themeBtnTitle" data-pd-theme-toggle>
-          <span id="theme-icon" data-pd-theme-icon>☀️</span>
-          <span id="theme-label" data-pd-theme-label data-i18n="themeLight">Sáng</span>
+          <span id="theme-icon" data-pd-theme-icon></span>
         </button>
       </div>
     </div>
@@ -150,9 +149,9 @@
             <button class="preset-chip" data-seconds="600">10m</button>
             <button class="preset-chip" data-seconds="900">15m</button>
             <button class="preset-chip" data-seconds="1200">20m</button>
-            <button class="preset-chip" data-seconds="1500">25m 🍅</button>
+            <button class="preset-chip" data-seconds="1500">25m</button>
             <button class="preset-chip" data-seconds="1800">30m</button>
-            <button class="preset-chip" data-seconds="2700">45m 🎓</button>
+            <button class="preset-chip" data-seconds="2700">45m</button>
           </div>
         </div>
       </div>
@@ -291,7 +290,7 @@
 
         <div class="card-subtle config-box">
           <div class="switch-row">
-            <span id="txt-wake" data-i18n="lblWake">👁 Giữ màn hình luôn sáng (Wake Lock)</span>
+            <span id="txt-wake" data-i18n="lblWake">Giữ màn hình luôn sáng (Wake Lock)</span>
             <label class="switch">
               <input type="checkbox" id="wakelock-toggle" checked>
               <span class="track"></span>
@@ -299,7 +298,7 @@
           </div>
 
           <div class="switch-row">
-            <span id="txt-sound" data-i18n="lblSound">🔊 Bật âm thanh chuông báo</span>
+            <span id="txt-sound" data-i18n="lblSound">Bật âm thanh chuông báo</span>
             <label class="switch">
               <input type="checkbox" id="sound-enabled" checked>
               <span class="track"></span>
@@ -310,11 +309,11 @@
             <div>
               <label id="txt-ring" class="label-title" data-i18n="lblRingtone">LOẠI CHUÔNG</label>
               <select id="sound-select" class="select-field">
-                <option value="soft_bell" data-i18n="soundSoftBell" selected>🔔 Chuông nhẹ (Soft Chime)</option>
+                <option value="soft_bell" data-i18n="soundSoftBell" selected>Chuông nhẹ (Soft Chime)</option>
                 <option value="retro_alarm" data-i18n="soundDigitalAlarm">⏰ Báo thức điện tử (Digital Beep)</option>
-                <option value="school_bell" data-i18n="soundSchoolBell">🏫 Chuông trường học (School Bell)</option>
-                <option value="sci_fi" data-i18n="soundSciFi">🚀 Âm thanh Sci-Fi (Futuristic)</option>
-                <option value="gong" data-i18n="soundGong">🧘 Chuông thiền (Zen Gong)</option>
+                <option value="school_bell" data-i18n="soundSchoolBell">Chuông trường học (School Bell)</option>
+                <option value="sci_fi" data-i18n="soundSciFi">Âm thanh Sci-Fi (Futuristic)</option>
+                <option value="gong" data-i18n="soundGong">Chuông thiền (Zen Gong)</option>
               </select>
             </div>
             <div>
@@ -340,13 +339,13 @@
 
   <!-- Footer -->
   <footer class="footer pd-footer">
+      <p class="pd-eco-line">Hệ sinh thái của ThS. Đặng Quốc Phong: <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer">phongdang.io.vn</a> · <a href="https://classtools.vn" target="_blank" rel="noopener noreferrer">classtools.vn</a></p>
     <div class="container footer-inner pd-container pd-footer__inner">
       <div class="footer-copy">
         © 2026 <strong>Online Timer Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-domain">Phong Đặng</a>
       </div>
       <div class="footer-links pd-footer__links">
-        <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerHome">🌐 phongdang.io.vn</a>
-        <a href="https://github.com/dqphong0302" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerGitHub">💻 GitHub</a>
+        <a href="https://github.com/dqphong0302" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerGitHub">GitHub</a>
       </div>
     </div>
   </footer>

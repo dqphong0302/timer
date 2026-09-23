@@ -64,22 +64,22 @@ const i18n = (function () {
       lblShowMs: 'Hiện mili-giây (.ms)',
 
       secSys: 'Âm thanh & Hệ thống',
-      lblWake: '👁 Giữ màn hình luôn sáng (Wake Lock)',
-      lblSound: '🔊 Bật âm thanh chuông báo',
+      lblWake: 'Giữ màn hình luôn sáng (Wake Lock)',
+      lblSound: 'Bật âm thanh chuông báo',
       lblRingtone: 'LOẠI CHUÔNG',
       lblVolume: 'ÂM LƯỢNG',
       btnPreview: 'Nghe thử chuông (3 lần)',
       btnStopPreviewTitle: 'Dừng nghe thử',
 
-      soundSoftBell: '🔔 Chuông nhẹ (Soft Chime)',
+      soundSoftBell: 'Chuông nhẹ (Soft Chime)',
       soundDigitalAlarm: '⏰ Báo thức điện tử (Digital Beep)',
-      soundSchoolBell: '🏫 Chuông trường học (School Bell)',
-      soundSciFi: '🚀 Âm thanh Sci-Fi (Futuristic)',
-      soundGong: '🧘 Chuông thiền (Zen Gong)',
+      soundSchoolBell: 'Chuông trường học (School Bell)',
+      soundSciFi: 'Âm thanh Sci-Fi (Futuristic)',
+      soundGong: 'Chuông thiền (Zen Gong)',
 
       footerCopy: 'Một công cụ thuộc hệ sinh thái',
-      footerHome: '🌐 phongdang.io.vn',
-      footerGitHub: '💻 GitHub'
+      footerHome: 'phongdang.io.vn',
+      footerGitHub: 'GitHub'
     },
     en: {
       brandTitle: 'Online Timer Pro',
@@ -138,22 +138,22 @@ const i18n = (function () {
       lblShowMs: 'Show milliseconds (.ms)',
 
       secSys: 'Sound & System',
-      lblWake: '👁 Keep screen awake (Wake Lock)',
-      lblSound: '🔊 Enable sound alarm',
+      lblWake: 'Keep screen awake (Wake Lock)',
+      lblSound: 'Enable sound alarm',
       lblRingtone: 'RINGTONE',
       lblVolume: 'VOLUME',
       btnPreview: 'Preview alarm (3x)',
       btnStopPreviewTitle: 'Stop preview',
 
-      soundSoftBell: '🔔 Soft Chime',
+      soundSoftBell: 'Soft Chime',
       soundDigitalAlarm: '⏰ Digital Beep',
-      soundSchoolBell: '🏫 School Bell',
-      soundSciFi: '🚀 Sci-Fi Alert',
-      soundGong: '🧘 Zen Gong',
+      soundSchoolBell: 'School Bell',
+      soundSciFi: 'Sci-Fi Alert',
+      soundGong: 'Zen Gong',
 
       footerCopy: 'A tool from the ecosystem of',
-      footerHome: '🌐 phongdang.io.vn',
-      footerGitHub: '💻 GitHub'
+      footerHome: 'phongdang.io.vn',
+      footerGitHub: 'GitHub'
     }
   };
 
