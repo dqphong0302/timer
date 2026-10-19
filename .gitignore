@@ -2,3 +2,14 @@
 .playwright-mcp/
 Thumbs.db
 *.log
+
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+pnpm-debug.log*

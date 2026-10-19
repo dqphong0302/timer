@@ -1,0 +1,15 @@
+# Cloudflare static-asset headers (site phục vụ trực tiếp từ assets, không có Worker code).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Thư viện bên thứ ba — chỉ đổi khi nâng cấp phiên bản.
+/vendor/*
+  Cache-Control: public, max-age=604800
+
+# Ảnh tĩnh, nội dung ổn định.
+/assets/*
+  Cache-Control: public, max-age=604800

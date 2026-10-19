@@ -1,0 +1,24 @@
+{
+  "name": "phongdang-timer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hono": "^4.13.13"
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.1"
+  },
+  "packageManager": "pnpm@11.0.9",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "node scripts/build-assets.mjs",
+    "preview": "wrangler dev",
+    "dev:worker": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check:worker": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  }
+}
