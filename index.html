@@ -1,362 +1,181 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <!-- Google tag (gtag.js) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Timer Pro | Đồng hồ đếm ngược và bấm giờ</title>
+  <meta name="description" content="Đồng hồ đếm ngược và bấm giờ cho lớp học, thuyết trình và làm việc. Có chế độ trình chiếu, ghi vòng và chuông báo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23262345'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e1d6ff' stroke-width='2'/%3E%3Cpath d='M16 11v5l3 2' fill='none' stroke='%23e1d6ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('timer_pro_settings_v4'));
+      document.documentElement.classList.toggle('dark', (localStorage.getItem('pd_theme') ?? saved?.theme) === 'dark');
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NGG3TMNVXV"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-NGG3TMNVXV');
   </script>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Online Timer Pro - Đồng Hồ Đếm Ngược & Bấm Giờ | phongdang.io.vn</title>
-  <meta name="description" content="Đồng hồ đếm ngược và bấm giờ trực tuyến chuyên nghiệp cho giảng viên và lớp học, hỗ trợ toàn màn hình, phím tắt, âm thanh chuông báo và đa ngôn ngữ." />
-
-  <!-- Favicon nội tuyến: không phát sinh request /favicon.ico -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231d4f91%22/><g fill=%22none%22 stroke=%22white%22 stroke-width=%222.4%22 stroke-linecap=%22round%22><circle cx=%2216%22 cy=%2216%22 r=%228.5%22/><path d=%22M16 11v5.4l3.6 2.2%22/></g></svg>" />
-
-  <!-- Ngăn nhấp nháy theme: áp dụng theme đã lưu trước khi paint -->
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('pd_theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = 'light';
-        }
-        document.documentElement.classList.toggle('dark', t === 'dark');
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- Google Fonts CDN — chỉ tải font mặc định; font trang trí nạp khi người dùng chọn -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Main Design System Stylesheet -->
-  <link rel="stylesheet" href="./vendor/pdui/pdui.css">
-  <link rel="stylesheet" href="./css/style.css">
 </head>
-
-<body id="body-bg" data-pdui-profile="tool">
-  <a class="pd-skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
-
-  <!-- Header / Topbar -->
-  <header class="header pd-header">
-    <div class="container header-inner pd-container pd-header__inner">
-      <a href="https://phongdang.io.vn" class="brand-link pd-brand">
-        <div class="brand-icon pd-brand__icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-        </div>
-        <div>
-          <span class="brand-title pd-brand__title" data-i18n="brandTitle">Online Timer Pro</span>
-          <span class="brand-sub pd-brand__subtitle" data-i18n="brandSub">Đếm ngược & Bấm giờ trực tuyến</span>
-        </div>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ico-stopwatch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 1M9 3h6m3 5 1.5-1.5"/></symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ico-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="ico-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+    <symbol id="ico-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="ico-collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5m-16 0h5v5"/></symbol>
+    <symbol id="ico-settings" viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="ico-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l4 4V6l-4 4H4m12 0a3 3 0 0 1 0 4m2-7a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="ico-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l4 4V6l-4 4H4m12 0 4 4m0-4-4 4"/></symbol>
+    <symbol id="ico-moon" viewBox="0 0 24 24"><path d="M20 15a8 8 0 0 1-11-11A8.5 8.5 0 1 0 20 15Z"/></symbol>
+    <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="ico-controls" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 14h18m-14 2.5h.01m3 0h.01"/></symbol>
+    <symbol id="ico-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01m3.33 0h.01m3.33 0h.01m3.31 0h.01M8 14h8"/></symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="ico-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Đến nội dung chính</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="Online Timer Pro">
+        <span class="brand-icon"><svg><use href="#ico-clock"/></svg></span>
+        <span>Timer<span class="brand-pro">Pro</span></span>
       </a>
-
-      <div class="header-actions pd-header__actions">
-        <button id="lang-toggle" class="btn-theme" title="Chuyển sang Tiếng Anh (EN)" data-i18n-title="langBtnTitle">
-          <span id="lang-icon"><svg class="pd-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span>
-          <span id="lang-label">VI</span>
-        </button>
-        <button id="theme-toggle" class="btn-theme" title="Chuyển chế độ Sáng / Tối" data-i18n-title="themeBtnTitle" data-pd-theme-toggle>
-          <span id="theme-icon" data-pd-theme-icon></span>
-        </button>
+      <div class="tools">
+        <button id="lang-toggle" class="icon-button language" type="button">VI</button>
+        <button id="theme-toggle" class="icon-button" type="button"><svg><use id="theme-icon" href="#ico-moon"/></svg></button>
+        <button id="btn-shortcuts" class="icon-button" type="button" data-i18n-label="shortcuts"><svg><use href="#ico-keyboard"/></svg></button>
+        <button id="btn-config" class="icon-button config-button" type="button" data-i18n-label="settings"><svg><use href="#ico-settings"/></svg><span data-i18n="settings">Cài đặt</span></button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="main-content" class="main-wrapper pd-main">
-    <h1 class="pd-sr-only">Online Timer Pro</h1>
-    <div class="container timer-layout">
-
-      <!-- HERO / Mode Switch -->
-      <section class="hero-card card-subtle">
-        <div class="hero-inner">
-          <div>
-            <div id="hero-title" class="heading-lg hero-title" data-i18n="heroTitle">Online Timer Pro</div>
-            <div id="hero-sub" class="hero-sub" data-i18n="heroSub">Tập trung • Đơn giản • Chính xác</div>
+  <main id="main-content" class="shell workspace">
+    <div class="workspace-heading">
+      <h1 class="sr-only" data-i18n="heading">Đồng hồ</h1>
+      <div class="mode-toggle" role="group" data-i18n-label="mode">
+        <button id="hero-btn-timer" type="button" data-mode="timer" aria-pressed="true"><svg><use href="#ico-clock"/></svg><span data-i18n="countdown">Đếm ngược</span></button>
+        <button id="hero-btn-stopwatch" type="button" data-mode="stopwatch" aria-pressed="false"><svg><use href="#ico-stopwatch"/></svg><span data-i18n="stopwatch">Bấm giờ</span></button>
+      </div>
+    </div>
+    <div class="workspace-grid">
+      <section id="frame" class="clock" aria-labelledby="mode-pill">
+        <div class="clock-header">
+          <div class="clock-heading">
+            <h2 id="mode-pill">Đếm ngược</h2>
+            <span id="state-pill" class="state" role="status" aria-live="polite">Sẵn sàng</span>
           </div>
-
-          <!-- Prominent Mode Switch -->
-          <div class="mode-toggle" role="tablist" aria-label="Chuyển chế độ">
-            <div id="mode-knob" class="mode-knob" aria-hidden="true"></div>
-
-            <button id="hero-btn-timer" class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="timer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span id="hero-countdown" data-i18n="heroCountdown">ĐẾM NGƯỢC</span>
-            </button>
-
-            <button id="hero-btn-stopwatch" class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="stopwatch">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="13" r="8"></circle>
-                <path d="M12 9v4l2 2"></path>
-                <path d="M9 2h6"></path>
-              </svg>
-              <span id="hero-stopwatch" data-i18n="heroStopwatch">BẤM GIỜ</span>
-            </button>
+          <div class="clock-tools">
+            <button id="sound-toggle" class="icon-button" type="button"><svg><use id="sound-icon" href="#ico-sound"/></svg></button>
+            <button id="projection-controls" class="icon-button" type="button" hidden><svg><use href="#ico-controls"/></svg></button>
+            <button id="btn-fullscreen" class="icon-button" type="button"><svg><use id="view-icon" href="#ico-expand"/></svg></button>
           </div>
         </div>
+        <div class="clock-center">
+          <div class="clock-dial" aria-hidden="true"></div>
+          <div id="time-display" class="digits" role="timer" aria-live="off"><span id="main-time">00:05:00</span><span id="ms-time" hidden>.00</span></div>
+          <div class="clock-meter">
+            <div id="time-progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-i18n-label="remaining"><div id="progress-fill"></div></div>
+            <span id="wakelock-status" class="wake-status" hidden data-i18n="wakeActive">Màn hình đang được giữ sáng</span>
+          </div>
+        </div>
+        <div class="clock-controls" id="clock-controls">
+          <button id="btn-primary" class="action action-primary" type="button"><svg><use id="primary-icon" href="#ico-play"/></svg><span id="primary-label">Bắt đầu</span></button>
+          <button id="btn-stop" class="action" type="button" data-i18n-label="stop"><svg><use href="#ico-stop"/></svg><span data-i18n="stop">Dừng</span></button>
+          <button id="btn-reset" class="action" type="button" data-i18n-label="reset"><svg><use href="#ico-reset"/></svg><span data-i18n="reset">Đặt lại</span></button>
+          <button id="btn-lap-stage" class="action" type="button" hidden data-i18n-label="lap"><svg><use href="#ico-flag"/></svg><span data-i18n="lap">Ghi vòng</span></button>
+        </div>
+        <p id="projection-notice" class="projection-notice" hidden role="status" data-i18n="projectionFallback">Chế độ trình chiếu trong cửa sổ</p>
       </section>
-
-      <!-- TIMER FRAME -->
-      <div id="frame" class="digital-frame">
-
-        <div class="frame-top">
-          <div class="frame-pills">
-            <span id="mode-pill" class="pill" data-i18n="modePillTimer">ĐẾM NGƯỢC</span>
-            <span id="state-pill" class="pill" data-i18n="stateReady">SẴN SÀNG</span>
+      <aside class="setup" id="options-panel">
+        <section id="timer-inputs" aria-labelledby="duration-heading">
+          <fieldset id="duration-fields">
+            <legend id="duration-heading" data-i18n="duration">Thời lượng</legend>
+            <div class="duration-grid">
+              <label><input id="input-h" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="00"><span data-i18n="hours">Giờ</span></label>
+              <label><input id="input-m" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="05"><span data-i18n="minutes">Phút</span></label>
+              <label><input id="input-s" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="00"><span data-i18n="seconds">Giây</span></label>
+            </div>
+          </fieldset>
+          <div class="preset-section">
+            <h3 data-i18n="presets">Hẹn giờ nhanh</h3>
+            <div class="presets" id="presets-wrap">
+              <button id="preset-1" data-seconds="60" type="button">1</button>
+              <button id="preset-2" data-seconds="180" type="button">3</button>
+              <button id="preset-3" data-seconds="300" type="button">5</button>
+              <button id="preset-4" data-seconds="600" type="button">10</button>
+              <button id="preset-5" data-seconds="900" type="button">15</button>
+              <button id="preset-6" data-seconds="1200" type="button">20</button>
+              <button id="preset-7" data-seconds="1500" type="button">25</button>
+              <button id="preset-8" data-seconds="1800" type="button">30</button>
+              <button id="preset-9" data-seconds="2700" type="button">45</button>
+            </div>
           </div>
-
-          <div class="frame-actions">
-            <span id="wakelock-status" class="wakelock-status hidden" title="Màn hình luôn sáng">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              <span>WAKE LOCK</span>
-            </span>
-            <button id="btn-fullscreen" class="btn-icon" title="Toàn màn hình (F)" data-i18n-title="fullscreenBtnTitle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
-                <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
-                <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
-                <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
-              </svg>
-            </button>
+          <p id="setup-hint" class="setup-hint" aria-live="polite"></p>
+        </section>
+        <section id="laps-panel" hidden aria-labelledby="laps-heading">
+          <div class="section-heading"><h2 id="laps-heading" data-i18n="laps">Các vòng</h2><button id="btn-lap" class="secondary-button" type="button" data-i18n="lap">Ghi vòng</button></div>
+          <p id="laps-empty" class="setup-hint" data-i18n="lapsEmpty">Bấm “Ghi vòng” để lưu từng mốc khi đồng hồ đang chạy.</p>
+          <div class="laps-scroll" id="laps-scroll" hidden>
+            <table><thead><tr><th scope="col" data-i18n="lapNumber">Vòng</th><th scope="col" data-i18n="lapSplit">Chặng</th><th scope="col" data-i18n="lapTotal">Tổng</th></tr></thead><tbody id="lap-rows"></tbody></table>
           </div>
-        </div>
-
-        <!-- Clock digits -->
-        <div id="time-display" class="clock-digit">
-          <span id="main-time">00:05:00</span>
-          <span id="ms-time">.00</span>
-        </div>
-
-        <!-- Quick Classroom Presets Bar -->
-        <div id="presets-wrap" class="presets-wrap">
-          <div class="presets-chips">
-            <button class="preset-chip" data-seconds="60">1m</button>
-            <button class="preset-chip" data-seconds="180">3m</button>
-            <button class="preset-chip active" data-seconds="300">5m</button>
-            <button class="preset-chip" data-seconds="600">10m</button>
-            <button class="preset-chip" data-seconds="900">15m</button>
-            <button class="preset-chip" data-seconds="1200">20m</button>
-            <button class="preset-chip" data-seconds="1500">25m</button>
-            <button class="preset-chip" data-seconds="1800">30m</button>
-            <button class="preset-chip" data-seconds="2700">45m</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- CONTROLS -->
-      <div id="control-wrapper" class="control-wrapper">
-        <button id="btn-toggle-controls" class="btn-controls-toggle" title="Ẩn / Hiện nút điều khiển" data-i18n-title="btnToggleControlsTitle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-        </button>
-
-        <div id="control-bar" class="control-bar">
-          <button id="btn-start" class="btn-round btn-green" title="Bắt đầu (Space)" data-i18n-title="btnStartTitle">
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
-              <polygon points="6 3 20 12 6 21 6 3"></polygon>
-            </svg>
-          </button>
-
-          <button id="btn-pause" class="btn-round btn-amber hidden" title="Tạm dừng (Space)" data-i18n-title="btnPauseTitle">
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
-              <rect x="6" y="4" width="4" height="16"></rect>
-              <rect x="14" y="4" width="4" height="16"></rect>
-            </svg>
-          </button>
-
-          <button id="btn-stop" class="btn-round btn-red" title="Dừng (S)" data-i18n-title="btnStopTitle">
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
-              <rect x="5" y="5" width="14" height="14" rx="2"></rect>
-            </svg>
-          </button>
-
-          <button id="btn-reset" class="btn-round btn-slate" title="Đặt lại (R)" data-i18n-title="btnResetTitle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <polyline points="3 3 3 8 8 8"></polyline>
-            </svg>
-          </button>
-
-          <div class="divider"></div>
-
-          <button id="btn-config" class="btn-round btn-blue" title="Cấu hình (C)" data-i18n-title="btnConfigTitle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="4" y1="21" x2="4" y2="14"></line>
-              <line x1="4" y1="10" x2="4" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12" y2="3"></line>
-              <line x1="20" y1="21" x2="20" y2="16"></line>
-              <line x1="20" y1="12" x2="20" y2="3"></line>
-              <line x1="1" y1="14" x2="7" y2="14"></line>
-              <line x1="9" y1="8" x2="15" y2="8"></line>
-              <line x1="17" y1="16" x2="23" y2="16"></line>
-            </svg>
-          </button>
-        </div>
-
-        <div id="hotkeys" class="hotkeys" data-i18n="hotkeysHint">Phím tắt: Space (Chạy/Dừng) · S (Dừng) · R (Đặt lại) · F (Toàn màn hình) · C (Cấu hình) · T (Đổi Theme) · L (Đổi Ngôn ngữ)</div>
-      </div>
-
+        </section>
+      </aside>
+    </div>
+    <div class="workspace-foot">
+      <div class="quick-keys"><span><kbd>Space</kbd> <span data-i18n="startPause">Bắt đầu / tạm dừng</span></span><span><kbd>R</kbd> <span data-i18n="reset">Đặt lại</span></span><span><kbd>F</kbd> <span data-i18n="present">Trình chiếu</span></span></div>
+      <a href="https://phongdang.io.vn">phongdang.io.vn ↗</a>
     </div>
   </main>
-
-  <!-- CONFIG PANEL (BOTTOM DRAWER) -->
-  <section id="config-panel" class="config-panel">
-    <button id="btn-config-top" class="config-handle" title="Mở / Đóng bảng cấu hình">
-      <span id="config-icon">▴</span>
-      <span id="txt-config" data-i18n="cfgHandle">CẤU HÌNH</span>
-    </button>
-
-    <div id="config-content" class="config-content">
-      <!-- MODE -->
-      <div>
-        <h3 id="sec-mode" class="label-title" data-i18n="secMode">Chế độ hoạt động</h3>
-
-        <div class="type-pills">
-          <button id="tab-timer" class="type-pill active" data-i18n="tabTimer">Đếm ngược</button>
-          <button id="tab-stopwatch" class="type-pill" data-i18n="tabSw">Bấm giờ</button>
-        </div>
-
-        <div id="timer-inputs" class="grid grid-cols-3 gap-2 mt-2">
-          <div>
-            <label id="lbl-h" class="label-title text-center" data-i18n="lblH">Giờ</label>
-            <input type="text" inputmode="numeric" pattern="[0-9]*" id="input-h" value="0" maxlength="3" class="input-field num-input">
-          </div>
-          <div>
-            <label id="lbl-m" class="label-title text-center" data-i18n="lblM">Phút</label>
-            <input type="text" inputmode="numeric" pattern="[0-9]*" id="input-m" value="5" maxlength="2" class="input-field num-input">
-          </div>
-          <div>
-            <label id="lbl-s" class="label-title text-center" data-i18n="lblS">Giây</label>
-            <input type="text" inputmode="numeric" pattern="[0-9]*" id="input-s" value="0" maxlength="2" class="input-field num-input">
-          </div>
-        </div>
-      </div>
-
-      <!-- UI -->
-      <div>
-        <h3 id="sec-ui" class="label-title" data-i18n="secUI">Giao diện & Phông chữ</h3>
-
-        <div class="form-group">
-          <label class="label-title" for="font-select" data-i18n="lblFont">Phông chữ hiển thị</label>
-          <select id="font-select" class="select-field">
-            <option value="'Inter', sans-serif">Inter (Hiện đại & Rõ nét)</option>
-            <option value="'Orbitron', sans-serif">Orbitron (Digital LED)</option>
-            <option value="'JetBrains Mono', monospace">JetBrains Mono (Monospace)</option>
-            <option value="'Space Grotesk', sans-serif">Space Grotesk (Công nghệ)</option>
-            <option value="'Sora', sans-serif">Sora (Thanh lịch)</option>
-            <option value="'Poppins', sans-serif">Poppins (Tròn trịa)</option>
-            <option value="'Rubik', sans-serif">Rubik (Mềm mại)</option>
-            <option value="'Share Tech Mono', monospace">Share Tech Mono (Đồng hồ LED)</option>
-            <option value="'Roboto Mono', monospace">Roboto Mono</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <span id="sec-bg" class="label-title" data-i18n="lblBg">Màu nền Gradient</span>
-          <div class="gradient-swatches">
-            <button class="gradient-swatch active" style="background: linear-gradient(135deg,#1a2a45,#22355a 55%,#1a2a45);" data-bg="midnight" title="Midnight"></button>
-            <button class="gradient-swatch" style="background: linear-gradient(135deg,#1a2a45,#0f766e 45%,#7c3aed);" data-bg="aurora" title="Aurora"></button>
-            <button class="gradient-swatch" style="background: linear-gradient(135deg,#22355a,#b45309 45%,#be123c);" data-bg="sunset" title="Sunset"></button>
-            <button class="gradient-swatch" style="background: linear-gradient(135deg,#1a2a45,#0ea5e9 45%,#22c55e);" data-bg="ocean" title="Ocean"></button>
-            <button class="gradient-swatch" style="background: linear-gradient(135deg,#1a2a45,#22d3ee 40%,#fb7185);" data-bg="neon" title="Neon"></button>
-          </div>
-        </div>
-
-        <label class="checkbox-label">
-          <input type="checkbox" id="show-ms" checked>
-          <span id="txt-ms" data-i18n="lblShowMs">Hiện mili-giây (.ms)</span>
-        </label>
-      </div>
-
-      <!-- SOUND + SYSTEM -->
-      <div>
-        <h3 id="sec-sys" class="label-title" data-i18n="secSys">Âm thanh & Hệ thống</h3>
-
-        <div class="card-subtle config-box">
-          <div class="switch-row">
-            <span id="txt-wake" data-i18n="lblWake">Giữ màn hình luôn sáng (Wake Lock)</span>
-            <label class="switch">
-              <input type="checkbox" id="wakelock-toggle" checked>
-              <span class="track"></span>
-            </label>
-          </div>
-
-          <div class="switch-row">
-            <span id="txt-sound" data-i18n="lblSound">Bật âm thanh chuông báo</span>
-            <label class="switch">
-              <input type="checkbox" id="sound-enabled" checked>
-              <span class="track"></span>
-            </label>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 mt-2">
-            <div>
-              <label id="txt-ring" class="label-title" data-i18n="lblRingtone">LOẠI CHUÔNG</label>
-              <select id="sound-select" class="select-field">
-                <option value="soft_bell" data-i18n="soundSoftBell" selected>Chuông nhẹ (Soft Chime)</option>
-                <option value="retro_alarm" data-i18n="soundDigitalAlarm">⏰ Báo thức điện tử (Digital Beep)</option>
-                <option value="school_bell" data-i18n="soundSchoolBell">Chuông trường học (School Bell)</option>
-                <option value="sci_fi" data-i18n="soundSciFi">Âm thanh Sci-Fi (Futuristic)</option>
-                <option value="gong" data-i18n="soundGong">Chuông thiền (Zen Gong)</option>
-              </select>
-            </div>
-            <div>
-              <label id="txt-vol" class="label-title" data-i18n="lblVolume">ÂM LƯỢNG</label>
-              <input id="sound-volume" type="range" min="0" max="1" step="0.01" value="0.75" class="w-full">
-            </div>
-          </div>
-
-          <div class="flex gap-2 mt-2">
-            <button id="btn-preview" class="btn btn-secondary flex-1">
-              <span id="txt-preview" data-i18n="btnPreview">Nghe thử chuông (3 lần)</span>
-            </button>
-            <button id="btn-preview-stop" class="btn btn-secondary" title="Dừng nghe thử" data-i18n-title="btnStopPreviewTitle">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                <rect x="5" y="5" width="14" height="14" rx="2"></rect>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer pd-footer">
-      <p class="pd-eco-line">Hệ sinh thái của ThS. Đặng Quốc Phong: <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer">phongdang.io.vn</a> · <a href="https://classtools.vn" target="_blank" rel="noopener noreferrer">classtools.vn</a></p>
-    <div class="container footer-inner pd-container pd-footer__inner">
-      <div class="footer-copy">
-        © 2026 <strong>Online Timer Pro</strong> • <span data-i18n="footerCopy">Một công cụ thuộc hệ sinh thái</span> <a href="https://phongdang.io.vn" target="_blank" rel="noopener noreferrer" class="footer-domain">Phong Đặng</a>
-      </div>
-      <div class="footer-links pd-footer__links">
-        <a href="https://github.com/dqphong0302" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerGitHub">GitHub</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Modular Scripts -->
-  <script src="./js/i18n.js"></script>
-  <script src="./js/sound.js"></script>
-  <script src="./vendor/pdui/pdui.js"></script>
-  <script src="./js/app.js"></script>
+  <dialog id="settings-dialog" aria-labelledby="settings-heading">
+    <div class="dialog-heading"><h2 id="settings-heading" data-i18n="settings">Cài đặt</h2><form method="dialog"><button id="close-settings" class="icon-button" data-i18n-label="close"><svg><use href="#ico-close"/></svg></button></form></div>
+    <section class="dialog-section">
+      <h3 data-i18n="audio">Âm thanh</h3>
+      <label class="check"><span data-i18n="alarm">Chuông báo hết giờ</span><input id="sound-enabled" type="checkbox" checked></label>
+      <label class="field"><span data-i18n="ringtone">Loại chuông</span><select id="sound-select">
+        <option value="soft_bell" data-i18n="softBell">Chuông nhẹ</option><option value="retro_alarm" data-i18n="digital">Báo thức điện tử</option><option value="school_bell" data-i18n="school">Chuông trường học</option><option value="sci_fi" data-i18n="sciFi">Âm thanh Sci-Fi</option><option value="gong" data-i18n="gong">Chuông thiền</option>
+      </select></label>
+      <label class="field"><span><span data-i18n="volume">Âm lượng</span> <output id="volume-value" for="sound-volume">75%</output></span><input id="sound-volume" type="range" min="0" max="1" step=".01" value=".75"></label>
+      <button id="btn-preview" class="secondary-button" type="button" data-i18n="preview">Nghe thử</button>
+      <p id="sound-notice" class="setup-hint" role="status" hidden data-i18n="soundUnavailable">Trình duyệt chưa thể phát âm thanh.</p>
+    </section>
+    <section class="dialog-section">
+      <h3 data-i18n="display">Hiển thị</h3>
+      <label class="field"><span data-i18n="font">Phông số</span><select id="font-select">
+        <option value="'Space Grotesk', sans-serif">Space Grotesk</option><option value="'JetBrains Mono', monospace">JetBrains Mono</option><option value="'Inter', sans-serif">Inter</option><option value="'Orbitron', sans-serif">Orbitron</option><option value="'Sora', sans-serif">Sora</option><option value="'Poppins', sans-serif">Poppins</option><option value="'Rubik', sans-serif">Rubik</option><option value="'Share Tech Mono', monospace">Share Tech Mono</option><option value="'Roboto Mono', monospace">Roboto Mono</option>
+      </select></label>
+      <label class="field"><span data-i18n="palette">Màu đồng hồ</span><select id="palette-select">
+        <option value="midnight" data-i18n="midnight">Than chì</option><option value="aurora" data-i18n="aurora">Cực quang</option><option value="sunset" data-i18n="sunset">Hoàng hôn</option><option value="ocean" data-i18n="ocean">Đại dương</option><option value="neon" data-i18n="neon">Neon</option>
+      </select></label>
+      <label class="check"><span data-i18n="fractions">Hiện phần trăm giây khi bấm giờ</span><input id="show-ms" type="checkbox" checked></label>
+      <label class="check"><span data-i18n="wake">Giữ màn hình sáng khi chạy</span><input id="wakelock-toggle" type="checkbox" checked></label>
+      <p id="wake-unavailable" class="setup-hint" hidden data-i18n="wakeUnavailable">Trình duyệt chưa hỗ trợ giữ màn hình sáng.</p>
+    </section>
+  </dialog>
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-heading">
+    <div class="dialog-heading"><h2 id="shortcuts-heading" data-i18n="shortcuts">Phím tắt</h2><form method="dialog"><button id="close-shortcuts" class="icon-button" data-i18n-label="close"><svg><use href="#ico-close"/></svg></button></form></div>
+    <dl class="shortcut-list">
+      <div><dt><kbd>Space</kbd></dt><dd data-i18n="startPause">Bắt đầu / tạm dừng</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd data-i18n="stop">Dừng</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd data-i18n="reset">Đặt lại</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd data-i18n="present">Trình chiếu</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd data-i18n="mode">Đổi chế độ</dd></div>
+      <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd data-i18n="presets">Hẹn giờ nhanh</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd data-i18n="settings">Cài đặt</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd data-i18n="theme">Đổi giao diện sáng / tối</dd></div>
+      <div><dt><kbd>L</kbd></dt><dd data-i18n="language">Đổi ngôn ngữ</dd></div>
+    </dl>
+  </dialog>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

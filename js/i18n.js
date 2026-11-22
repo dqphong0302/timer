@@ -1,243 +1,57 @@
-/**
- * Online Timer Pro - Bilingual i18n System (i18n.js)
- * Full Vietnamese & English localization dictionary.
- */
+const vi = {
+  skip: 'Đến nội dung chính', heading: 'Đồng hồ',
+  theme: 'Đổi giao diện sáng / tối', language: 'Chuyển sang tiếng Anh',
+  shortcuts: 'Phím tắt', settings: 'Cài đặt', mode: 'Đổi chế độ', countdown: 'Đếm ngược', stopwatch: 'Bấm giờ',
+  ready: 'Sẵn sàng', running: 'Đang chạy', paused: 'Tạm dừng', stopped: 'Đã dừng', done: 'Hết giờ',
+  start: 'Bắt đầu', pause: 'Tạm dừng', resume: 'Tiếp tục', restart: 'Bắt đầu lại',
+  stop: 'Dừng', reset: 'Đặt lại', startPause: 'Bắt đầu / tạm dừng', present: 'Trình chiếu', exitPresent: 'Thoát trình chiếu',
+  showControls: 'Hiện nút điều khiển', hideControls: 'Ẩn nút điều khiển',
+  remaining: 'Tỷ lệ thời gian còn lại', projectionFallback: 'Chế độ trình chiếu trong cửa sổ',
+  duration: 'Thời lượng', hours: 'Giờ', minutes: 'Phút', seconds: 'Giây', minuteUnit: 'phút',
+  presets: 'Hẹn giờ nhanh', zero: 'Nhập thời lượng lớn hơn 0 để bắt đầu.', locked: 'Tạm dừng để đổi thời lượng.',
+  lap: 'Ghi vòng', laps: 'Các vòng', lapsEmpty: 'Bấm “Ghi vòng” để lưu từng mốc khi đồng hồ đang chạy.',
+  lapNumber: 'Vòng', lapSplit: 'Chặng', lapTotal: 'Tổng', close: 'Đóng',
+  audio: 'Âm thanh', alarm: 'Chuông báo hết giờ', mute: 'Tắt chuông báo', unmute: 'Bật chuông báo',
+  ringtone: 'Loại chuông', softBell: 'Chuông nhẹ', digital: 'Báo thức điện tử', school: 'Chuông trường học',
+  sciFi: 'Âm thanh Sci-Fi', gong: 'Chuông thiền', volume: 'Âm lượng', preview: 'Nghe thử', stopPreview: 'Dừng nghe thử',
+  silence: 'Tắt chuông đang reo', soundUnavailable: 'Trình duyệt chưa thể phát âm thanh.',
+  display: 'Hiển thị', font: 'Phông số', palette: 'Màu đồng hồ', midnight: 'Than chì', aurora: 'Cực quang',
+  sunset: 'Hoàng hôn', ocean: 'Đại dương', neon: 'Neon', fractions: 'Hiện phần trăm giây khi bấm giờ',
+  wake: 'Giữ màn hình sáng khi chạy', wakeActive: 'Màn hình đang được giữ sáng', wakeUnavailable: 'Trình duyệt chưa hỗ trợ giữ màn hình sáng.',
+};
+const en = {
+  skip: 'Skip to main content', heading: 'Timer',
+  theme: 'Toggle light / dark theme', language: 'Switch to Vietnamese',
+  shortcuts: 'Keyboard shortcuts', settings: 'Settings', mode: 'Switch mode', countdown: 'Countdown', stopwatch: 'Stopwatch',
+  ready: 'Ready', running: 'Running', paused: 'Paused', stopped: 'Stopped', done: 'Time is up',
+  start: 'Start', pause: 'Pause', resume: 'Resume', restart: 'Start again',
+  stop: 'Stop', reset: 'Reset', startPause: 'Start / pause', present: 'Present', exitPresent: 'Exit presentation',
+  showControls: 'Show controls', hideControls: 'Hide controls',
+  remaining: 'Time remaining percentage', projectionFallback: 'In-window presentation mode',
+  duration: 'Duration', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', minuteUnit: 'min',
+  presets: 'Quick presets', zero: 'Enter a duration greater than zero to start.', locked: 'Pause to set a new duration.',
+  lap: 'Record lap', laps: 'Laps', lapsEmpty: 'Select “Record lap” to save a split while the stopwatch is running.',
+  lapNumber: 'Lap', lapSplit: 'Split', lapTotal: 'Total', close: 'Close',
+  audio: 'Sound', alarm: 'End-of-timer alarm', mute: 'Mute alarm', unmute: 'Enable alarm',
+  ringtone: 'Alarm sound', softBell: 'Soft chime', digital: 'Digital alarm', school: 'School bell',
+  sciFi: 'Sci-fi alert', gong: 'Zen gong', volume: 'Volume', preview: 'Preview alarm', stopPreview: 'Stop preview',
+  silence: 'Silence alarm', soundUnavailable: 'The browser could not play sound.',
+  display: 'Display', font: 'Clock font', palette: 'Clock colors', midnight: 'Charcoal', aurora: 'Aurora',
+  sunset: 'Sunset', ocean: 'Ocean', neon: 'Neon', fractions: 'Show hundredths in stopwatch mode',
+  wake: 'Keep screen awake while running', wakeActive: 'Screen is staying awake', wakeUnavailable: 'This browser does not support screen wake lock.',
+};
 
-const i18n = (function () {
-  'use strict';
+let lang = 'vi';
 
-  const DICTIONARY = {
-    vi: {
-      brandTitle: 'Online Timer Pro',
-      brandSub: 'Đếm ngược & Bấm giờ trực tuyến',
-      langBtnTitle: 'Chuyển sang Tiếng Anh (EN)',
-      themeBtnTitle: 'Chuyển chế độ Sáng / Tối',
-      themeLight: 'Sáng',
-      themeDark: 'Tối',
-      fullscreenBtnTitle: 'Toàn màn hình (F)',
-
-      heroTitle: 'Online Timer Pro',
-      heroSub: 'Tập trung • Đơn giản • Chính xác',
-      heroCountdown: 'ĐẾM NGƯỢC',
-      heroStopwatch: 'BẤM GIỜ',
-
-      modePillTimer: 'ĐẾM NGƯỢC',
-      modePillSw: 'BẤM GIỜ',
-
-      stateReady: 'SẴN SÀNG',
-      stateRun: 'ĐANG CHẠY',
-      statePause: 'TẠM DỪNG',
-      stateDone: 'HẾT GIỜ',
-
-      btnStartTitle: 'Bắt đầu (Space)',
-      btnPauseTitle: 'Tạm dừng (Space)',
-      btnStopTitle: 'Dừng (S)',
-      btnResetTitle: 'Đặt lại (R)',
-      btnConfigTitle: 'Cấu hình (C)',
-      btnToggleControlsTitle: 'Ẩn / Hiện nút điều khiển',
-
-      presetsTitle: 'Hẹn giờ nhanh cho lớp học:',
-      preset1m: '1 phút',
-      preset3m: '3 phút',
-      preset5m: '5 phút',
-      preset10m: '10 phút',
-      preset15m: '15 phút',
-      preset20m: '20 phút',
-      preset25m: '25 phút (Pomodoro)',
-      preset30m: '30 phút',
-      preset45m: '45 phút (Tiết học)',
-
-      hotkeysHint: 'Phím tắt: Space (Chạy/Dừng) · S (Dừng) · R (Đặt lại) · F (Toàn màn hình) · C (Cấu hình) · T (Đổi Theme) · L (Đổi Ngôn ngữ)',
-
-      cfgHandle: 'CẤU HÌNH',
-      cfgHandleClose: 'THU GỌN',
-      secMode: 'Chế độ hoạt động',
-      tabTimer: 'Đếm ngược',
-      tabSw: 'Bấm giờ',
-      lblH: 'Giờ',
-      lblM: 'Phút',
-      lblS: 'Giây',
-
-      secUI: 'Giao diện & Phông chữ',
-      lblFont: 'Phông chữ hiển thị',
-      lblBg: 'Màu nền Gradient',
-      lblShowMs: 'Hiện mili-giây (.ms)',
-
-      secSys: 'Âm thanh & Hệ thống',
-      lblWake: 'Giữ màn hình luôn sáng (Wake Lock)',
-      lblSound: 'Bật âm thanh chuông báo',
-      lblRingtone: 'LOẠI CHUÔNG',
-      lblVolume: 'ÂM LƯỢNG',
-      btnPreview: 'Nghe thử chuông (3 lần)',
-      btnStopPreviewTitle: 'Dừng nghe thử',
-
-      soundSoftBell: 'Chuông nhẹ (Soft Chime)',
-      soundDigitalAlarm: '⏰ Báo thức điện tử (Digital Beep)',
-      soundSchoolBell: 'Chuông trường học (School Bell)',
-      soundSciFi: 'Âm thanh Sci-Fi (Futuristic)',
-      soundGong: 'Chuông thiền (Zen Gong)',
-
-      footerCopy: 'Một công cụ thuộc hệ sinh thái',
-      footerHome: 'phongdang.io.vn',
-      footerGitHub: 'GitHub'
-    },
-    en: {
-      brandTitle: 'Online Timer Pro',
-      brandSub: 'Online Countdown & Stopwatch',
-      langBtnTitle: 'Switch to Vietnamese (VI)',
-      themeBtnTitle: 'Toggle Light / Dark mode',
-      themeLight: 'Light',
-      themeDark: 'Dark',
-      fullscreenBtnTitle: 'Fullscreen (F)',
-
-      heroTitle: 'Online Timer Pro',
-      heroSub: 'Focused • Simple • Precise',
-      heroCountdown: 'COUNTDOWN',
-      heroStopwatch: 'STOPWATCH',
-
-      modePillTimer: 'COUNTDOWN',
-      modePillSw: 'STOPWATCH',
-
-      stateReady: 'READY',
-      stateRun: 'RUNNING',
-      statePause: 'PAUSED',
-      stateDone: 'TIME UP',
-
-      btnStartTitle: 'Start (Space)',
-      btnPauseTitle: 'Pause (Space)',
-      btnStopTitle: 'Stop (S)',
-      btnResetTitle: 'Reset (R)',
-      btnConfigTitle: 'Settings (C)',
-      btnToggleControlsTitle: 'Toggle controls visibility',
-
-      presetsTitle: 'Quick Classroom Presets:',
-      preset1m: '1 min',
-      preset3m: '3 min',
-      preset5m: '5 min',
-      preset10m: '10 min',
-      preset15m: '15 min',
-      preset20m: '20 min',
-      preset25m: '25 min (Pomodoro)',
-      preset30m: '30 min',
-      preset45m: '45 min (Class session)',
-
-      hotkeysHint: 'Hotkeys: Space (Start/Pause) · S (Stop) · R (Reset) · F (Fullscreen) · C (Config) · T (Theme) · L (Language)',
-
-      cfgHandle: 'SETTINGS',
-      cfgHandleClose: 'COLLAPSE',
-      secMode: 'Operation Mode',
-      tabTimer: 'Countdown',
-      tabSw: 'Stopwatch',
-      lblH: 'Hours',
-      lblM: 'Minutes',
-      lblS: 'Seconds',
-
-      secUI: 'Appearance & Typography',
-      lblFont: 'Display Font',
-      lblBg: 'Gradient Background',
-      lblShowMs: 'Show milliseconds (.ms)',
-
-      secSys: 'Sound & System',
-      lblWake: 'Keep screen awake (Wake Lock)',
-      lblSound: 'Enable sound alarm',
-      lblRingtone: 'RINGTONE',
-      lblVolume: 'VOLUME',
-      btnPreview: 'Preview alarm (3x)',
-      btnStopPreviewTitle: 'Stop preview',
-
-      soundSoftBell: 'Soft Chime',
-      soundDigitalAlarm: '⏰ Digital Beep',
-      soundSchoolBell: 'School Bell',
-      soundSciFi: 'Sci-Fi Alert',
-      soundGong: 'Zen Gong',
-
-      footerCopy: 'A tool from the ecosystem of',
-      footerHome: 'phongdang.io.vn',
-      footerGitHub: 'GitHub'
-    }
-  };
-
-  let currentLang = 'vi';
-
-  function applyToDOM() {
-    document.documentElement.lang = currentLang;
-    const dict = DICTIONARY[currentLang] || DICTIONARY.vi;
-
-    // Elements with data-i18n
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) {
-        el.textContent = dict[key];
-      }
-    });
-
-    // Elements with data-i18n-title
-    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-title');
-      if (dict[key]) {
-        el.title = dict[key];
-      }
-    });
-
-    // Elements with data-i18n-placeholder
-    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      if (dict[key]) {
-        el.placeholder = dict[key];
-      }
-    });
-
-    // Update language toggle button label
-    const langLabel = document.getElementById('lang-label');
-    if (langLabel) {
-      langLabel.textContent = currentLang === 'vi' ? 'VI' : 'EN';
-    }
-
-    const langToggle = document.getElementById('lang-toggle');
-    if (langToggle) {
-      langToggle.title = dict.langBtnTitle;
-    }
-
-    // Update theme toggle label
-    const isDark = document.documentElement.classList.contains('dark');
-    const themeLabel = document.getElementById('theme-label');
-    if (themeLabel) {
-      themeLabel.textContent = isDark ? dict.themeLight : dict.themeDark;
-    }
-  }
-
-  return {
-    init(defaultLang = 'vi') {
-      const saved = localStorage.getItem('timer_lang');
-      currentLang = saved && DICTIONARY[saved] ? saved : defaultLang;
-      applyToDOM();
-    },
-
-    setLanguage(lang) {
-      if (DICTIONARY[lang]) {
-        currentLang = lang;
-        localStorage.setItem('timer_lang', lang);
-        applyToDOM();
-      }
-    },
-
-    getLanguage() {
-      return currentLang;
-    },
-
-    t(key) {
-      const dict = DICTIONARY[currentLang] || DICTIONARY.vi;
-      return dict[key] || key;
-    },
-
-    toggleLanguage() {
-      const next = currentLang === 'vi' ? 'en' : 'vi';
-      this.setLanguage(next);
-      return next;
-    },
-
-    refresh() {
-      applyToDOM();
-    }
-  };
-})();
+export const translate = key => (lang === 'vi' ? vi : en)[key] ?? key;
+export const language = () => lang;
+export function localize(next) {
+  lang = next === 'en' ? 'en' : 'vi';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = translate(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    const label = translate(el.dataset.i18nLabel);
+    el.setAttribute('aria-label', label);
+    if (el.tagName === 'BUTTON') el.title = label;
+  });
+}
